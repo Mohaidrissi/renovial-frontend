@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import prestationService from "../../services/public/prestationService";
 import Icone from "../../components/common/Icone";
 import logoComplet from "../../assets/images/logo_renovial_complet.png";
 import "./Accueil.css";
@@ -17,16 +19,36 @@ const etapes = [
     { titre: "Nous validons votre devis", texte: "Notre équipe étudie votre demande et vous recontacte rapidement." },
 ];
 
-const services = [
-    { icone: "feuille", titre: "Isolation écologique", texte: "Combles, murs et planchers : réduisez les déperditions et gagnez en confort." },
-    { icone: "fenetre", titre: "Fenêtres et menuiseries", texte: "Double et triple vitrage pour une meilleure isolation thermique et phonique." },
-    { icone: "thermometre", titre: "Pompe à chaleur", texte: "Un chauffage performant qui réduit durablement votre facture d'énergie." },
-    { icone: "soleil", titre: "Panneaux solaires", texte: "Produisez votre propre électricité et valorisez votre toiture." },
-    { icone: "pinceau", titre: "Peinture écologique", texte: "Des finitions saines, durables et respectueuses de l'environnement." },
-    { icone: "bain", titre: "Salle de bain", texte: "Une rénovation complète, pensée pour le confort et la sobriété." },
+// Les services viennent de la base : le dirigeant les ajoute ou les désactive dans son espace admin.
+// L'icône est choisie d'après le nom du service (feuille par défaut).
+const icones = [
+    [/fen[eê]tre|menuiserie|vitrage/i, "fenetre"],
+    [/solaire|photovolta/i, "soleil"],
+    [/pompe|chauff/i, "thermometre"],
+    [/peinture/i, "pinceau"],
+    [/bain/i, "bain"],
 ];
+const iconeDuService = (nom) => icones.find(([motif]) => motif.test(nom))?.[1] || "feuille";
 
 const Accueil = () => {
+    const { hash, key } = useLocation();
+    const [services, setServices] = useState([]);
+    const [erreurServices, setErreurServices] = useState("");
+
+    // Mêmes services que la page Services et le devis en ligne (seulement les actifs)
+    useEffect(() => {
+        prestationService.recupererPrestationsActives()
+            .then(setServices)
+            .catch(() => setErreurServices("Nos services ne peuvent pas être affichés pour le moment."));
+    }, []);
+
+    // Liens de la barre (/#services, /#apropos...) : React Router ne défile pas tout seul vers l'ancre.
+    // "key" change à chaque clic, donc recliquer sur le même lien redéfile aussi.
+    // On redéfile quand les services arrivent : leurs cartes poussent vers le bas À propos et Contact.
+    useEffect(() => {
+        const section = hash && document.getElementById(hash.slice(1));
+        if (section) section.scrollIntoView({ behavior: "smooth" });
+    }, [hash, key, services.length]);
 
     return (
         <div className="accueil">
@@ -134,12 +156,13 @@ const Accueil = () => {
                     Des solutions performantes pour améliorer votre confort et alléger vos factures.
                 </p>
                 <div className="row g-4 text-start">
+                    {erreurServices && <p className="text-secondary text-center">{erreurServices}</p>}
                     {services.map((service) => (
-                        <div key={service.titre} className="col-md-6 col-lg-4">
-                            <div className="carte-renovial p-4">
-                                <span className="pastille-icone mb-3"><Icone nom={service.icone} /></span>
-                                <h3 className="h6 fw-bold">{service.titre}</h3>
-                                <p className="small text-secondary">{service.texte}</p>
+                        <div key={service.idService} className="col-md-6 col-lg-4">
+                            <div className="carte-renovial p-4 h-100">
+                                <span className="pastille-icone mb-3"><Icone nom={iconeDuService(service.nom)} /></span>
+                                <h3 className="h6 fw-bold">{service.nom}</h3>
+                                <p className="small text-secondary">{service.description}</p>
                                 <Link to="/devis" className="small fw-semibold text-success text-decoration-none d-inline-flex align-items-center gap-1">
                                     Demander un devis <Icone nom="fleche" taille={14} />
                                 </Link>

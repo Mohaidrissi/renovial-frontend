@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import profilService from "../../services/client/profilService";
+import MotDePasseForm from "./MotDePasseForm";
 
 // Mêmes règles que le serveur (et que les colonnes en base)
 const validationSchema = Yup.object({
@@ -121,6 +122,8 @@ const Profil = () => {
 
                                     </form>
                                 )}
+
+                                {profil && <MotDePasseForm />}
 
                             </div>
                         </div>

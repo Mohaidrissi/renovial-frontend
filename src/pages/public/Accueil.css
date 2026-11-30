@@ -156,3 +156,8 @@
     flex-shrink: 0;
     margin-top: 0.35rem;
 }
+
+/* Défilement vers une section : on laisse la place de la barre de navigation collée en haut */
+.accueil section[id] {
+    scroll-margin-top: 110px;
+}

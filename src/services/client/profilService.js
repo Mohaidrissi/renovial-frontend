@@ -12,7 +12,13 @@ const modifierProfil = async ({ nom, telephone }) => {
     return response.data;
 };
 
+// Le serveur vérifie l'ancien mot de passe avant d'enregistrer le nouveau
+const changerMotDePasse = async ({ ancienMotDePasse, nouveauMotDePasse }) => {
+    await apiClient.put("/api/profil/mot-de-passe", { ancienMotDePasse, nouveauMotDePasse });
+};
+
 export default {
     recupererProfil,
-    modifierProfil
+    modifierProfil,
+    changerMotDePasse
 };

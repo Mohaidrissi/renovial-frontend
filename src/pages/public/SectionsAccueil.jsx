@@ -1,4 +1,6 @@
+import { useState } from "react";
 import Icone from "../../components/common/Icone";
+import contactService from "../../services/public/contactService";
 import "./Accueil.css";
 
 // Sections partagées par la page d’Accueil et les pages À propos / Contact (écrites une seule fois)
@@ -42,13 +44,21 @@ export const SectionApropos = () => (
 );
 
 export const SectionContact = () => {
-    // shortcut: le formulaire ouvre la messagerie du visiteur, à remplacer par une route API d'envoi d'e-mail plus tard
-    const envoyerMessage = (event) => {
+    const [etat, setEtat] = useState({ envoi: false, succes: "", erreur: "" });
+
+    // Le message part par e-mail via l'API (POST /api/contact)
+    const envoyerMessage = async (event) => {
         event.preventDefault();
-        const donnees = new FormData(event.target);
-        const sujet = `Demande de contact - ${donnees.get("nom")}`;
-        const corps = `${donnees.get("message")}\n\n${donnees.get("nom")} - ${donnees.get("email")}`;
-        window.location.href = `mailto:${EMAIL_RENOVIAL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+        const formulaire = event.target;
+        setEtat({ envoi: true, succes: "", erreur: "" });
+        try {
+            await contactService.envoyerMessage(Object.fromEntries(new FormData(formulaire)));
+            formulaire.reset();
+            setEtat({ envoi: false, succes: "Merci ! Votre message a bien été envoyé.", erreur: "" });
+        } catch (error) {
+            setEtat({ envoi: false, succes: "",
+                erreur: error.response?.data?.message || "Le message n'a pas pu être envoyé." });
+        }
     };
 
     return (
@@ -57,6 +67,8 @@ export const SectionContact = () => {
             <h2 className="display-6 fw-bold mb-4">Parlons de votre projet</h2>
             <div className="row g-4 g-lg-5">
                 <div className="col-lg-6">
+                    {etat.succes && <div className="alert alert-success" role="status">{etat.succes}</div>}
+                    {etat.erreur && <div className="alert alert-danger" role="alert">{etat.erreur}</div>}
                     <form onSubmit={envoyerMessage}>
                         <div className="mb-3">
                             <label htmlFor="contact-nom" className="form-label fw-semibold">Nom</label>
@@ -70,7 +82,9 @@ export const SectionContact = () => {
                             <label htmlFor="contact-message" className="form-label fw-semibold">Message</label>
                             <textarea id="contact-message" name="message" rows="5" className="form-control" placeholder="Décrivez votre projet…" required />
                         </div>
-                        <button type="submit" className="btn btn-renovial rounded-pill px-5 py-2">Envoyer</button>
+                        <button type="submit" className="btn btn-renovial rounded-pill px-5 py-2" disabled={etat.envoi}>
+                            {etat.envoi ? "Envoi..." : "Envoyer"}
+                        </button>
                     </form>
                 </div>
                 <div className="col-lg-6">
