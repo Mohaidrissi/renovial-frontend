@@ -8,7 +8,6 @@ const formatPrix = (prix) =>
 
 const videForm = { nom: "", description: "", prixUnitaire: "", codeUnite: "", economieEnergie: false };
 
-// Mêmes règles que le serveur
 const validationSchema = Yup.object({
     nom: Yup.string().trim().max(100, "100 caractères maximum").required("Le nom est obligatoire"),
     prixUnitaire: Yup.number()
@@ -18,7 +17,6 @@ const validationSchema = Yup.object({
     codeUnite: Yup.string().required("Choisissez une unité")
 });
 
-// Ce que le serveur attend (ServiceRequest)
 const versRequete = (valeurs, actif) => ({
     nom: valeurs.nom,
     description: valeurs.description,
@@ -31,7 +29,7 @@ const versRequete = (valeurs, actif) => ({
 const GestionServices = () => {
     const [services, setServices] = useState([]);
     const [unites, setUnites] = useState([]);
-    const [enModification, setEnModification] = useState(null); // le service modifié, ou null pour un ajout
+    const [enModification, setEnModification] = useState(null);
     const [erreur, setErreur] = useState("");
     const [succes, setSucces] = useState("");
 
@@ -44,7 +42,6 @@ const GestionServices = () => {
             .catch(() => setErreur("Impossible de charger les services."));
     }, []);
 
-    // Après un enregistrement, on relit la liste : l'ordre reste celui du serveur
     const rechargerServices = () =>
         adminServicesService.recupererTousLesServices().then(setServices);
 
@@ -89,7 +86,6 @@ const GestionServices = () => {
         formik.resetForm({ values: videForm });
     };
 
-    // Désactiver = le service n'est plus proposé dans le devis en ligne, mais les anciens devis restent intacts
     const changerActif = async (service) => {
         setErreur("");
         setSucces("");
@@ -115,7 +111,6 @@ const GestionServices = () => {
             {erreur && <div className="alert alert-danger">{erreur}</div>}
             {succes && <div className="alert alert-success">{succes}</div>}
 
-            {/* Formulaire : ajout, ou modification si un service est choisi */}
             <div className="card mb-4">
                 <div className="card-body">
                     <h2 className="h5 mb-3">
@@ -179,7 +174,6 @@ const GestionServices = () => {
                 </div>
             </div>
 
-            {/* Liste de tous les services */}
             <div className="table-responsive">
                 <table className="table table-hover align-middle">
                     <thead className="table-light">

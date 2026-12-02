@@ -1,5 +1,3 @@
-// src/redux/authSlice.js
-
 import { createSlice } from '@reduxjs/toolkit';
 import { jwtDecode } from 'jwt-decode';
 
@@ -17,7 +15,6 @@ function getUserFromToken() {
     try {
         const decoded = jwtDecode(token);
 
-        // Vérifie si le token est expiré
         if (decoded.exp * 1000 < Date.now()) {
             localStorage.removeItem('token');
             return {

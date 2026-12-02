@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import logo from "../../assets/images/logo_renovial_icone.png";
 
-// Logo + nom de l'entreprise, avec les couleurs du vrai logo Renovial
 const Marque = ({ lien = "/" }) => {
     return (
         <Link to={lien} className="navbar-brand d-flex align-items-center gap-2">

@@ -16,7 +16,6 @@ const GestionDevis = () => {
     const [devis, setDevis] = useState([]);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState("");
-    // Devis en cours de traitement : { idDevis, code, commentaire }, ou null
     const [traitement, setTraitement] = useState(null);
 
     useEffect(() => {
@@ -26,7 +25,6 @@ const GestionDevis = () => {
             .finally(() => setChargement(false));
     }, []);
 
-    // Accepter ou refuser : on remplace la ligne par le devis renvoyé par le serveur
     const confirmerStatut = () => {
         setErreur("");
         const { idDevis, code, commentaire } = traitement;
@@ -95,7 +93,6 @@ const GestionDevis = () => {
                                     </td>
                                 </tr>
 
-                                {/* Zone de commentaire sous la ligne, avant de confirmer */}
                                 {traitement?.idDevis === d.idDevis && (
                                     <tr>
                                         <td colSpan="7" className="bg-light">

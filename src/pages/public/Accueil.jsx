@@ -19,8 +19,6 @@ const etapes = [
     { titre: "Nous validons votre devis", texte: "Notre équipe étudie votre demande et vous recontacte rapidement." },
 ];
 
-// Les services viennent de la base : le dirigeant les ajoute ou les désactive dans son espace admin.
-// L'icône est choisie d'après le nom du service (feuille par défaut).
 const icones = [
     [/fen[eê]tre|menuiserie|vitrage/i, "fenetre"],
     [/solaire|photovolta/i, "soleil"],
@@ -35,16 +33,12 @@ const Accueil = () => {
     const [services, setServices] = useState([]);
     const [erreurServices, setErreurServices] = useState("");
 
-    // Mêmes services que la page Services et le devis en ligne (seulement les actifs)
     useEffect(() => {
         prestationService.recupererPrestationsActives()
             .then(setServices)
             .catch(() => setErreurServices("Nos services ne peuvent pas être affichés pour le moment."));
     }, []);
 
-    // Liens de la barre (/#services, /#apropos...) : React Router ne défile pas tout seul vers l'ancre.
-    // "key" change à chaque clic, donc recliquer sur le même lien redéfile aussi.
-    // On redéfile quand les services arrivent : leurs cartes poussent vers le bas À propos et Contact.
     useEffect(() => {
         const section = hash && document.getElementById(hash.slice(1));
         if (section) section.scrollIntoView({ behavior: "smooth" });
@@ -53,7 +47,6 @@ const Accueil = () => {
     return (
         <div className="accueil">
 
-            {/* Haut de page */}
             <section id="accueil" className="fond-vert text-white hero">
                 <div className="container">
                     <div className="row align-items-center g-4 g-lg-5">
@@ -112,7 +105,6 @@ const Accueil = () => {
                 </div>
             </section>
 
-            {/* Les 4 atouts, qui chevauchent le haut de page */}
             <section className="container atouts">
                 <div className="row g-4">
                     {atouts.map((atout) => (
@@ -127,7 +119,6 @@ const Accueil = () => {
                 </div>
             </section>
 
-            {/* Le devis en 3 étapes */}
             <section className="container py-5 my-5 text-center">
                 <div className="surtitre mb-2">Simple et rapide</div>
                 <h2 className="display-6 fw-bold mb-3">Votre devis en 3 étapes</h2>
@@ -148,7 +139,6 @@ const Accueil = () => {
                 </Link>
             </section>
 
-            {/* Les services */}
             <section id="services" className="container pb-5 mb-5 text-center">
                 <div className="surtitre mb-2">Nos services</div>
                 <h2 className="display-6 fw-bold mb-3">Tout pour rénover durablement</h2>
@@ -172,7 +162,6 @@ const Accueil = () => {
                 </div>
             </section>
 
-            {/* Certification RGE */}
             <section className="fond-vert text-white py-5">
                 <div className="container py-5">
                     <div className="row align-items-center g-4 g-lg-5">
@@ -212,7 +201,6 @@ const Accueil = () => {
 
             <SectionApropos />
 
-            {/* Bandeau d'appel à l'action */}
             <section className="container mb-5">
                 <div className="bandeau-cta text-white p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
                     <div className="mb-4 mb-md-0">

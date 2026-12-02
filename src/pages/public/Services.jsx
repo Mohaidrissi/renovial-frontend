@@ -6,7 +6,6 @@ import "./Accueil.css";
 const formatPrix = (prix) =>
     Number(prix).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
-// Catalogue public : les services actifs, avec leur vrai prix (la même route que le devis en ligne)
 const Services = () => {
     const [services, setServices] = useState([]);
     const [chargement, setChargement] = useState(true);

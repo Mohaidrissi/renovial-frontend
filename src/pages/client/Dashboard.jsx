@@ -10,7 +10,6 @@ const Dashboard = () => {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
 
-  // Même route que la page Mes devis : on compte les devis ici, pas besoin d'une nouvelle route
   useEffect(() => {
     devisService.recupererMesDevis()
       .then((data) => setDevis(data))
@@ -20,7 +19,7 @@ const Dashboard = () => {
 
   const enAttente = devis.filter((d) => d.statut === "En attente").length;
   const termines = devis.filter((d) => d.statut === "Accepté" || d.statut === "Refusé").length;
-  const derniers = devis.slice(0, 3); // la liste arrive déjà triée, du plus récent au plus ancien
+  const derniers = devis.slice(0, 3);
 
   return (
     <div className="container-fluid py-4 px-4">

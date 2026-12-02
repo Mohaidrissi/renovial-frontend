@@ -3,7 +3,6 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import profilService from "../../services/client/profilService";
 
-// Mêmes règles qu'à l'inscription (8 caractères minimum)
 const validationSchema = Yup.object({
     ancienMotDePasse: Yup.string().required("L'ancien mot de passe est obligatoire"),
     nouveauMotDePasse: Yup.string()

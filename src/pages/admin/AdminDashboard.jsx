@@ -20,7 +20,6 @@ const AdminDashboard = () => {
     const [donnees, setDonnees] = useState(null);
     const [erreur, setErreur] = useState("");
 
-    // On réutilise les 3 listes admin : pas besoin d'une route de statistiques
     useEffect(() => {
         Promise.all([
             adminDevisService.recupererTousLesDevis(),

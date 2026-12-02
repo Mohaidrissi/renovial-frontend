@@ -79,28 +79,27 @@ const Register = () => {
     });
 
     return (
-        <main
-            className="bg-light min-vh-100 py-5"
-            style={{ fontFamily: "Poppins, sans-serif" }}
-        >
+        <main className="bg-light min-vh-100 d-flex align-items-center py-5">
 
-            <div className="container-fluid px-4 px-md-5">
+            <div className="container">
 
-                <div className="row">
+                <div className="row justify-content-center">
 
-                    <div className="col-12 col-md-9 col-lg-7">
+                    <div className="col-12 col-sm-10 col-md-8 col-lg-7 col-xl-6">
 
-                        <div className="card border-0 shadow-sm rounded-4">
+                        <div className="card border-0 shadow rounded-4">
 
                             <div className="card-body p-4 p-md-5">
 
-                                <h4 className="fw-bold mt-2" style={{ color: "#0F5132" }}>
-                                    Créer un compte
-                                </h4>
+                                <div className="text-center mb-4">
+                                    <h4 className="fw-bold mt-2">
+                                        Créer un compte
+                                    </h4>
 
-                                <p className="text-secondary mb-4">
-                                    Suivez vos devis en quelques clics.
-                                </p>
+                                    <p className="text-secondary">
+                                        Suivez vos devis en quelques clics.
+                                    </p>
+                                </div>
 
                                 <form onSubmit={formik.handleSubmit}>
 
@@ -278,7 +277,7 @@ const Register = () => {
 
                                 </form>
 
-                                <div className="mt-4">
+                                <div className="text-center mt-4">
 
                                     <p className="text-secondary mb-1">
                                         Vous avez déjà un compte ?
@@ -293,7 +292,7 @@ const Register = () => {
 
                                 </div>
 
-                                <div className="mt-3">
+                                <div className="text-center mt-3">
 
                                     <Link
                                         to="/"

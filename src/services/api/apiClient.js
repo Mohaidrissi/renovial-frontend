@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "", // même adresse que le site : Vite transmet au back (voir vite.config.js)
+    baseURL: "",
     headers: {
         "Content-Type": "application/json"
     }

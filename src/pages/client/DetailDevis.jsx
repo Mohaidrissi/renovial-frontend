@@ -58,7 +58,6 @@ const DetailDevis = () => {
     return (
         <div className="container-fluid px-4 py-5">
 
-            {/* En-tête du devis */}
             <div className="mb-5">
                 <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
                     <h2 className="fw-bold mb-0" style={{ color: "#1F2937" }}>
@@ -75,7 +74,6 @@ const DetailDevis = () => {
                 </p>
             </div>
 
-            {/* Liste des travaux */}
             <section className="mb-5">
                 <h5 className="fw-bold mb-3" style={{ color: "#1F2937" }}>
                     Détail des travaux
@@ -114,7 +112,6 @@ const DetailDevis = () => {
                 )}
             </section>
 
-            {/* Commentaire et récapitulatif */}
             <div className="row g-4 mb-5">
 
                 <div className="col-md-6">
@@ -164,7 +161,6 @@ const DetailDevis = () => {
 
             </div>
 
-            {/* Boutons */}
             <div className="d-flex flex-wrap gap-3 mb-4">
                 {boutonRetour}
 

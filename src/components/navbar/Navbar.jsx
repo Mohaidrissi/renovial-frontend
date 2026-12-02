@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../store/authSlice";
 import Marque from "../common/Marque";
 
-// Pages privées selon le rôle de la personne connectée
 const espaces = {
     ROLE_CLIENT: [
         { to: "/dashboard", texte: "Tableau de bord" },
@@ -18,17 +17,14 @@ const espaces = {
     ],
 };
 
-// Le lien de la page ouverte est mis en vert
 const classeLien = ({ isActive }) => "nav-link" + (isActive ? " text-success fw-semibold" : "");
 
-// Une seule barre pour tout le site : elle change selon que l'on est visiteur, client ou admin
 const Navbar = () => {
     const user = useSelector((state) => state.auth.user);
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const espace = user ? espaces[user.role] : null;
 
-    // Efface le jeton puis renvoie vers la page de connexion
     const seDeconnecter = () => {
         dispatch(logout());
         navigate("/login");
@@ -57,7 +53,6 @@ const Navbar = () => {
 
                         {espace ? (
                             <>
-                                {/* Connecté : l'accueil + les pages de son espace */}
                                 <NavLink to="/" end className={classeLien}>Accueil</NavLink>
                                 {espace.map((lien) => (
                                     <NavLink key={lien.to} to={lien.to} className={classeLien}>{lien.texte}</NavLink>
@@ -68,7 +63,6 @@ const Navbar = () => {
                             </>
                         ) : (
                             <>
-                                {/* Visiteur : les sections de la page d'accueil */}
                                 <Link to="/#accueil" className="nav-link">Accueil</Link>
                                 <Link to="/#services" className="nav-link">Nos services</Link>
                                 <Link to="/#apropos" className="nav-link">À propos</Link>
@@ -77,7 +71,6 @@ const Navbar = () => {
                             </>
                         )}
 
-                        {/* L'administrateur reçoit les devis, il n'en demande pas */}
                         {user?.role !== "ROLE_ADMIN" && (
                             <Link to="/devis" className="btn btn-success rounded-pill px-4">
                                 Demander un devis

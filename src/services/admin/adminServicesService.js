@@ -15,7 +15,6 @@ const creerService = async (service) => {
     return response.data;
 };
 
-// Sert aussi à activer / désactiver (champ actif)
 const modifierService = async (idService, service) => {
     const response = await apiClient.put(`/api/admin/services/${idService}`, service);
     return response.data;

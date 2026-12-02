@@ -21,7 +21,6 @@ const ConfirmationDevis = () => {
                 className="mx-auto text-center"
                 style={{ maxWidth: "520px" }}
             >
-                {/* Icône de confirmation */}
                 <div
                     className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
                     style={{
@@ -43,7 +42,6 @@ const ConfirmationDevis = () => {
                     </div>
                 </div>
 
-                {/* Message */}
                 <h2
                     className="fw-bold mb-2"
                     style={{ color: "#1F2937" }}
@@ -55,7 +53,6 @@ const ConfirmationDevis = () => {
                     Merci ! Notre équipe étudie votre demande et vous recontacte rapidement.
                 </p>
 
-                {/* Résumé du devis */}
                 <div
                     className="rounded-4 p-4 text-start mb-4"
                     style={{ backgroundColor: "#F3F4F6" }}
@@ -83,7 +80,6 @@ const ConfirmationDevis = () => {
                     </small>
                 </div>
 
-                {/* Actions */}
                 <div className="d-flex flex-wrap gap-3 mb-4">
                     <Link
                         to="/mes-devis"
@@ -109,7 +105,6 @@ const ConfirmationDevis = () => {
                     </Link>
                 </div>
 
-                {/* Inscription */}
                 <div
                     className="rounded-4 p-4"
                     style={{ backgroundColor: "#E6F7EE" }}

@@ -33,7 +33,6 @@ body {
   margin: 0;
 }
 
-/* Sur les grands écrans, le contenu prend plus de place */
 @media (min-width: 1600px) {
   .container {
     max-width: 1500px;

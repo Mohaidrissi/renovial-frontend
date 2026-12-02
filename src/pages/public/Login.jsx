@@ -32,7 +32,6 @@ const Login = () => {
       const token = response.data.accessToken;
       dispatch(loginSuccess(token));
 
-      // Le rôle est écrit dans le jeton : on l'utilise pour choisir l'espace
       const role = jwtDecode(token).role;
       if (role === "ROLE_ADMIN") {
         navigate("/admin-dashboard");

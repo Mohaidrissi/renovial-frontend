@@ -6,7 +6,6 @@ const GestionUtilisateurs = () => {
     const [utilisateurs, setUtilisateurs] = useState([]);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState("");
-    // Email de l'admin connecté (dans le token) : on ne lui propose pas de se bloquer
     const emailConnecte = useSelector((state) => state.auth.user?.username);
 
     useEffect(() => {
@@ -16,7 +15,7 @@ const GestionUtilisateurs = () => {
             .finally(() => setChargement(false));
     }, []);
 
-    // On remplace la ligne par le compte renvoyé par le serveur
+
     const changerActif = (utilisateur) => {
         setErreur("");
         adminUsersService.changerActif(utilisateur.idUtilisateur, !utilisateur.actif)

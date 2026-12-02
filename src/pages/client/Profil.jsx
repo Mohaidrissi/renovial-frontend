@@ -4,7 +4,6 @@ import * as Yup from "yup";
 import profilService from "../../services/client/profilService";
 import MotDePasseForm from "./MotDePasseForm";
 
-// Mêmes règles que le serveur (et que les colonnes en base)
 const validationSchema = Yup.object({
     nom: Yup.string()
         .trim()
@@ -40,7 +39,6 @@ const Profil = () => {
         onSubmit
     });
 
-    // Au chargement : on lit le profil et on remplit le formulaire
     const { resetForm } = formik;
     useEffect(() => {
         profilService.recupererProfil()

@@ -14,6 +14,7 @@ import Register from './pages/public/Register';
 import MentionsLegales from './pages/public/MentionsLegales';
 import DevisEnLigne from './pages/public/DevisEnLigne';
 import ConfirmationDevis from './pages/public/ConfirmationDevis';
+import PageIntrouvable from './pages/public/PageIntrouvable';
 
 import Dashboard from './pages/client/Dashboard';
 import MesDevis from './pages/client/MesDevis';
@@ -31,7 +32,6 @@ const App = () => {
         <BrowserRouter>
             <Routes>
 
-                {/* Pages publiques */}
                 <Route element={<MainLayout />}>
                     <Route path="/" element={<Accueil />} />
                     <Route path="/contact" element={<Contact />} />
@@ -42,9 +42,9 @@ const App = () => {
                     <Route path="/mentions-legales" element={<MentionsLegales />} />
                     <Route path="/devis" element={<DevisEnLigne />} />
                     <Route path="/confirmation-devis" element={<ConfirmationDevis />} />
+                    <Route path="*" element={<PageIntrouvable />} />
                 </Route>
 
-                {/* Espace client */}
                 <Route element={<ProtectedRoute role="ROLE_CLIENT"><ClientLayout /></ProtectedRoute>}>
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/mes-devis" element={<MesDevis />} />
@@ -52,7 +52,6 @@ const App = () => {
                     <Route path="/profil" element={<Profil />} />
                 </Route>
 
-                {/* Espace administrateur */}
                 <Route element={<ProtectedRoute role="ROLE_ADMIN"><AdminLayout /></ProtectedRoute>}>
                     <Route path="/admin-dashboard" element={<AdminDashboard />} />
                     <Route path="/gestion-devis" element={<GestionDevis />} />

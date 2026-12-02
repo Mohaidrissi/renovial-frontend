@@ -125,7 +125,6 @@ const DevisEnLigne = () => {
         type => type.idTypeBien === Number(idTypeBien)
     );
 
-    // Même règle que le backend : local pro 20 %, sinon 5,5 % (économie d'énergie) ou 10 %
     const tauxTva = (travail) =>
         typeBienSelectionne?.professionnel ? 0.20 : (travail.economieEnergie ? 0.055 : 0.10);
 
